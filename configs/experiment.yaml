@@ -1,0 +1,9 @@
+# Example experiment override — E3 late fusion with a stricter threshold.
+# Usage: cfg = load_config("configs/base.yaml", "configs/experiment.yaml")
+experiment_id: e3_fusion_strict
+
+fusion:
+  match_threshold: 0.70
+
+clustering:
+  edge_threshold: 0.70

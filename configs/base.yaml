@@ -1,0 +1,54 @@
+# Base configuration — every experiment starts from this file and overrides
+# only what it changes (see experiment.yaml). Paths are relative to repo root
+# unless absolute; override data_dir for Colab (e.g. /content/drive/MyDrive/...).
+seed: 42
+
+paths:
+  data_dir: data/shopee
+  listings_csv: data/shopee/train.csv
+  image_dir: data/shopee/train_images
+  artifact_dir: artifacts
+
+data:
+  # Subset size keeps Colab-free runtime feasible; sampling is done by whole
+  # label_group so duplicate groups are never split across the boundary.
+  max_listings: 30000
+  test_size: 0.2
+  group_column: label_group
+  id_column: posting_id
+  title_column: title
+  image_column: image
+
+text_baseline:
+  word_ngram_range: [1, 2]
+  char_ngram_range: [2, 4]
+  max_features_word: 50000
+  max_features_char: 100000
+  min_df: 2
+
+embeddings:
+  model_name: ViT-B-32
+  pretrained: laion2b_s34b_b79k
+  batch_size: 256
+  device: auto            # auto -> cuda if available else cpu
+  cache_dtype: float16
+
+retrieval:
+  top_k: 50
+  backend: auto           # auto -> faiss if installed else sklearn brute-force
+
+fusion:
+  # Late-fusion weights over pair similarity features (E3). Tuned on the
+  # train split only; the pair classifier (E4) learns these instead.
+  weights:
+    image_cosine: 0.45
+    text_cosine: 0.35
+    tfidf_cosine: 0.20
+  match_threshold: 0.62
+
+clustering:
+  edge_threshold: 0.62
+  # Veto an edge when number+unit tokens conflict (e.g. 128gb vs 256gb),
+  # preventing transitive over-merge of product variants.
+  apply_numeric_conflict_veto: true
+  max_cluster_size_warn: 50

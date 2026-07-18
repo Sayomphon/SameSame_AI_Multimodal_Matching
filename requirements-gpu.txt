@@ -1,0 +1,4 @@
+# GPU / Colab additions — install on top of requirements.txt when computing embeddings.
+# On Colab, torch is usually preinstalled; only open_clip_torch is typically needed.
+torch>=2.1
+open_clip_torch>=2.24.0

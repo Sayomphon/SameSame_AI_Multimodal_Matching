@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Environment / secrets — never commit credentials
+.env
+kaggle.json
+*.pem
+*.key
+
+# Data & heavy artifacts (reproducible via scripts/notebooks — keep out of Git)
+data/
+artifacts/embeddings/
+artifacts/index/
+artifacts/models/
+*.npy
+*.npz
+*.faiss
+*.pt
+*.pth
+*.parquet
+
+# Keep small, reviewable artifacts in Git
+!artifacts/metrics/*.json
+!artifacts/figures/*.png
+!artifacts/samples/*.csv
+
+# Notebooks / IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage

@@ -1,0 +1,17 @@
+# Core CPU dependencies — enough for the full pipeline with the sklearn retrieval fallback
+# and for running the test suite. Install with:  pip install -r requirements.txt
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+scipy>=1.10
+PyYAML>=6.0
+Pillow>=10.0
+rapidfuzz>=3.0
+tqdm>=4.66
+joblib>=1.3
+
+# Optional but recommended for real-scale retrieval (10k-30k listings)
+faiss-cpu>=1.7.4
+
+# Demo UI
+gradio>=4.44
